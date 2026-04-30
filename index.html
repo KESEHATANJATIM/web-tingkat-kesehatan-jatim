@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kesehatan Masyarakat - Jawa Timur | Portal Data</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --primary-teal: #008489;
+            --dark-teal: #006a6e;
+            --accent-orange: #f39200;
+            --bg-light: #f4f7f6;
+            --text-dark: #333333;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* Background dengan Tekstur Motif Titik-titik */
+        body { 
+            font-family: 'Open Sans', sans-serif; 
+            background-color: var(--bg-light); 
+            background-image: radial-gradient(#d1d9d8 0.5px, transparent 0.5px), radial-gradient(#d1d9d8 0.5px, var(--bg-light) 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            color: var(--text-dark); 
+            line-height: 1.6; 
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- NAVBAR --- */
+        .navbar { background: var(--white); padding: 12px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Montserrat'; font-weight: 700; color: var(--primary-teal); text-decoration: none; font-size: 1.4rem; }
+        .logo span { color: var(--accent-orange); }
+        
+        .nav-right { display: flex; align-items: center; gap: 25px; }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.85rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary-teal); }
+
+        .nav-search input { 
+            padding: 8px 15px; 
+            border: 2px solid #eee; 
+            border-radius: 20px; 
+            outline: none; 
+            font-size: 0.85rem; 
+            width: 180px;
+            transition: all 0.3s ease;
+        }
+        .nav-search input:focus { border-color: var(--primary-teal); width: 220px; }
+
+        /* --- HERO --- */
+        .hero { 
+            background: linear-gradient(rgba(0,132,137,0.85), rgba(0,106,110,0.85)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center; color: white; padding: 80px 0;
+        }
+        .hero-text h1 { font-family: 'Montserrat'; font-size: 2.5rem; margin-bottom: 15px; line-height: 1.2; }
+        .hero-text p { font-size: 1rem; max-width: 600px; margin-bottom: 25px; opacity: 0.9; }
+        .btn-primary { background: var(--accent-orange); color: white; padding: 12px 25px; text-decoration: none; font-weight: bold; border-radius: 5px; display: inline-block; transition: 0.3s; }
+
+        /* --- SECTION STYLES --- */
+        .section-title { text-align: center; margin: 50px 0 35px; }
+        .underline { width: 50px; height: 4px; background: var(--accent-orange); margin: 8px auto; }
+        
+        .about-section { 
+            background: var(--white); 
+            padding: 40px; 
+            border-radius: 15px; 
+            display: grid; 
+            grid-template-columns: 1fr 1.2fr; 
+            gap: 40px; 
+            align-items: center; 
+            margin-bottom: 50px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* --- APRESIASI SECTION --- */
+        .appreciation-section {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            margin-bottom: 60px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .quote-text {
+            font-size: 1.1rem;
+            color: #444;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+        .doctor-profile-small {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .profile-pic-small {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-teal);
+        }
+        .profile-info-small h4 {
+            font-family: 'Montserrat';
+            color: var(--text-dark);
+            margin: 0;
+        }
+        .profile-info-small p {
+            font-size: 0.85rem;
+            color: #888;
+            margin: 0;
+        }
+
+        /* --- CARD GRID --- */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .health-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #eee; display: flex; flex-direction: column; }
+        .health-card:hover { transform: translateY(-5px); }
+        .card-image { height: 150px; background-size: cover; background-position: center; }
+        .card-body { padding: 22px; flex-grow: 1; }
+        .health-card h3 { color: var(--dark-teal); font-family: 'Montserrat'; margin: 8px 0; font-size: 1.2rem; }
+
+        .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-chart, .btn-more { border-radius: 5px; padding: 10px; cursor: pointer; font-weight: 700; font-size: 0.85rem; flex: 1; transition: 0.3s; }
+        .btn-chart { background: var(--primary-teal); color: white; border: none; }
+        .btn-more { background: transparent; border: 2px solid var(--primary-teal); color: var(--primary-teal); }
+
+        /* --- TABLE AREA --- */
+        .table-container { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background: #fafafa; }
+        .table-container.open { max-height: 350px; overflow-y: auto; padding: 15px; border-top: 1px solid #eee; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        table th { text-align: left; background: #f0f4f4; padding: 8px; color: var(--dark-teal); position: sticky; top: 0; }
+        table td { padding: 8px; border-bottom: 1px solid #eee; }
+
+        /* --- MODAL --- */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; }
+        .modal-content { background: white; width: 90%; max-width: 800px; padding: 30px; border-radius: 15px; position: relative; }
+        .close-modal { position: absolute; top: 10px; right: 20px; font-size: 2rem; cursor: pointer; color: #888; }
+        .chart-wrapper { height: 400px; width: 100%; margin-top: 15px; }
+
+        footer { background: #1a1a1a; color: #bbb; text-align: center; padding: 30px 0; margin-top: 50px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">KESEHATAN<span>JATIM</span></a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#tentang">Tentang Portal</a></li>
+                    <li><a href="#data-section">Statistik</a></li>
+                    <li><a href="#sumber-data">Sumber Resmi</a></li>
+                </ul>
+                <div class="nav-search">
+                    <input type="text" id="diseaseSearch" placeholder="Cari penyakit..." onkeyup="filterDiseases()">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="container">
+            <div class="hero-text">
+                <h1>Statistik Kesehatan & <br>Penyakit Jawa Timur 2025</h1>
+                <p>Akses data transparan mengenai sebaran penyakit di wilayah Jawa Timur untuk mendukung kebijakan berbasis data.</p>
+                <a href="#data-section" class="btn-primary">Mulai Eksplorasi Data</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- --- SECTION: TENTANG PORTAL --- -->
+    <section class="container" id="tentang" style="max-width: 900px;">
+        <div class="section-title">
+            <h2>Tentang Portal Data</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="about-section" style="grid-template-columns: 1fr; text-align: center;">
+            <div class="about-text">
+                <div class="logo" style="font-size: 2.5rem; margin-bottom: 20px; display: block;">
+                    KESEHATAN<span>JATIM</span>
+                </div>
+                <p style="text-align: justify;">Portal data ini merupakan media informasi yang menyajikan gambaran kondisi kesehatan masyarakat di Provinsi Jawa Timur berdasarkan data resmi dari Badan Pusat Statistik Provinsi Jawa Timur tahun 2025. Data yang ditampilkan mencakup berbagai indikator kesehatan yang diolah menjadi informasi yang lebih sederhana, informatif, dan mudah dipahami.</p>
+                <br>
+                <p style="text-align: justify;">Melalui portal ini, pengguna dapat melihat perkembangan kondisi kesehatan masyarakat serta memperoleh gambaran umum mengenai isu kesehatan di Jawa Timur. Portal ini diharapkan dapat menjadi sarana informasi dan edukasi yang bermanfaat bagi masyarakat, mahasiswa, maupun peneliti dalam memahami data kesehatan secara lebih terbuka dan terstruktur.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- MAIN: DATA PENYAKIT (5 JENIS) --- -->
+    <main class="container" id="data-section">
+        <div class="section-title">
+            <h2>Laporan Per Jenis Penyakit</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="card-grid" id="diseaseGrid">
+            <!-- TBC -->
+            <div class="health-card" data-name="tuberkulosis tbc">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=500&q=60');"></div>
+                <div class="card-body"><h3>Tuberkulosis (TBC)</h3><p>Pemantauan intensif kasus TBC di faskes Jawa Timur (Angka Penemuan).</p>
+                    <div class="btn-group"><button class="btn-chart" onclick="openChart('tbc')">Grafik</button><button class="btn-more" onclick="toggleTable('table-tbc')">Data Tabel</button></div>
+                </div>
+                <div id="table-tbc" class="table-container"><table><thead><tr><th>Kabupaten/Kota</th><th>Angka</th></tr></thead><tbody id="body-tbc"></tbody></table></div>
+            </div>
+            <!-- HIV -->
+            <div class="health-card" data-name="hiv aids">
+                <div class="card-image" style="background-image: url('https://raw.githubusercontent.com/KESEHATANJATIM/gambar/refs/heads/main/gambar%20hiv.jpg');"></div>
+                <div class="card-body"><h3>HIV/AIDS</h3><p>Jumlah penemuan kasus baru HIV/AIDS di Kabupaten/Kota.</p>
+                    <div class="btn-group"><button class="btn-chart" onclick="openChart('hiv')">Grafik</button><button class="btn-more" onclick="toggleTable('table-hiv')">Data Tabel</button></div>
+                </div>
+                <div id="table-hiv" class="table-container"><table><thead><tr><th>Kabupaten/Kota</th><th>Kasus</th></tr></thead><tbody id="body-hiv"></tbody></table></div>
+            </div>
+            <!-- KUSTA -->
+            <div class="health-card" data-name="kusta leprosy">
+                <div class="card-image" style="background-image: url('https://raw.githubusercontent.com/KESEHATANJATIM/gambar/refs/heads/main/gambat%20kusta.jpg');"></div>
+                <div class="card-body"><h3>Kusta</h3><p>Data penyebaran kasus baru kusta per 100.000 penduduk.</p>
+                    <div class="btn-group"><button class="btn-chart" onclick="openChart('kusta')">Grafik</button><button class="btn-more" onclick="toggleTable('table-kusta')">Data Tabel</button></div>
+                </div>
+                <div id="table-kusta" class="table-container"><table><thead><tr><th>Kabupaten/Kota</th><th>Angka</th></tr></thead><tbody id="body-kusta"></tbody></table></div>
+            </div>
+            <!-- MALARIA -->
+            <div class="health-card" data-name="malaria">
+                <div class="card-image" style="background-image: url('https://raw.githubusercontent.com/KESEHATANJATIM/gambar/refs/heads/main/gambar%20malaria.jpg');"></div>
+                <div class="card-body"><h3>Malaria</h3><p>Angka kesakitan Malaria per 1.000 penduduk.</p>
+                    <div class="btn-group"><button class="btn-chart" onclick="openChart('malaria')">Grafik</button><button class="btn-more" onclick="toggleTable('table-malaria')">Data Tabel</button></div>
+                </div>
+                <div id="table-malaria" class="table-container"><table><thead><tr><th>Kabupaten/Kota</th><th>Angka</th></tr></thead><tbody id="body-malaria"></tbody></table></div>
+            </div>
+            <!-- DBD -->
+            <div class="health-card" data-name="dbd demam berdarah">
+                <div class="card-image" style="background-image: url('https://raw.githubusercontent.com/KESEHATANJATIM/gambar/refs/heads/main/gambar%20dbd.jpg');"></div>
+                <div class="card-body"><h3>DBD</h3><p>Angka kesakitan Demam Berdarah Dengue per 100.000 penduduk.</p>
+                    <div class="btn-group"><button class="btn-chart" onclick="openChart('dbd')">Grafik</button><button class="btn-more" onclick="toggleTable('table-dbd')">Data Tabel</button></div>
+                </div>
+                <div id="table-dbd" class="table-container"><table><thead><tr><th>Kabupaten/Kota</th><th>Angka</th></tr></thead><tbody id="body-dbd"></tbody></table></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- --- SECTION: APRESIASI --- -->
+    <section class="container" id="apresiasi">
+        <div class="appreciation-section">
+            <p class="quote-text">
+                "Para dokter adalah garda terdepan dalam mewujudkan masyarakat yang sehat dan produktif. Pengabdian mereka patut kita hargai, terutama dalam menghadapi tantangan kesehatan yang semakin kompleks. Peningkatan fasilitas kesehatan dan pemerataan tenaga medis harus menjadi prioritas. Karena kesehatan adalah hak dasar setiap warga negara. Kita harus memastikan para dokter dapat bekerja dengan aman, nyaman, dan sejahtera. Karena dari tangan mereka, kualitas hidup masyarakat ditentukan."
+            </p>
+            <div class="doctor-profile-small">
+                <img class="profile-pic-small" src="https://raw.githubusercontent.com/KESEHATANJATIM/gambar/refs/heads/main/drlia.jpeg" alt="Dr. Lia Istifhama">
+                <div class="profile-info-small">
+                    <h4>Dr. Lia Istifhama</h4>
+                    <p>24 Oktober 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION SUMBER DATA RESMI -->
+    <section class="container" id="sumber-data">
+        <div class="section-title"><h2>Sumber Data Resmi</h2><div class="underline"></div></div>
+        <div class="about-section">
+            <div style="display: flex; justify-content: center; width: 100%;">
+                <img src="https://raw.githubusercontent.com/KESEHATANJATIM/gambar/refs/heads/main/bps%20jatim.jpg" alt="BPS Jawa Timur" style="width: 100%; max-width: 250px; border-radius: 10px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));">
+            </div>
+            <div class="about-text">
+                <h3>Badan Pusat Statistik (BPS)</h3>
+                <p style="text-align: justify;">Seluruh data yang disajikan dalam portal ini bersumber dari publikasi resmi <strong>Badan Pusat Statistik (BPS) Provinsi Jawa Timur</strong> tahun 2025. Data ini dikumpulkan melalui integrasi laporan fasilitas kesehatan dan survei demografi untuk memastikan akurasi informasi bagi publik.</p>
+                <p style="text-align: justify; margin-top: 15px;">Penggunaan data ini bertujuan untuk mempermudah visualisasi tren kesehatan di berbagai wilayah Kabupaten/Kota, sehingga dapat digunakan sebagai referensi akademis maupun pendukung pengambilan kebijakan berbasis bukti di wilayah Jawa Timur.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="chartModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="closeModal()">&times;</span><h2 id="modalTitle">Grafik Penyakit</h2><div class="chart-wrapper"><canvas id="mainChart"></canvas></div></div></div>
+
+    <footer><p>&copy; 2026 Portal Statistik Kesehatan Jawa Timur. Sumber: BPS Jatim.</p></footer>
+
+    <script>
+        const rawData = [
+            {"kota": "Pacitan", "tbc": 62.8, "hiv": 12.0, "kusta": 0.68, "malaria": 0.02, "dbd": 79.9}, 
+            {"kota": "Ponorogo", "tbc": 54.1, "hiv": 88.0, "kusta": 2.39, "malaria": 0.01, "dbd": 40.4}, 
+            {"kota": "Trenggalek", "tbc": 73.1, "hiv": 32.0, "kusta": 1.34, "malaria": 0.09, "dbd": 71.3}, 
+            {"kota": "Tulungagung", "tbc": 59.4, "hiv": 136.0, "kusta": 0.99, "malaria": 0.01, "dbd": 39.4}, 
+            {"kota": "Blitar", "tbc": 60.4, "hiv": 52.0, "kusta": 0.79, "malaria": 0, "dbd": 85.5}, 
+            {"kota": "Kediri", "tbc": 74.8, "hiv": 73.0, "kusta": 1.12, "malaria": 0.01, "dbd": 17.0}, 
+            {"kota": "Malang", "tbc": 69.5, "hiv": 140.0, "kusta": 1.39, "malaria": 0.02, "dbd": 46.3}, 
+            {"kota": "Lumajang", "tbc": 87.7, "hiv": 154.0, "kusta": 9.86, "malaria": 0.01, "dbd": 31.8}, 
+            {"kota": "Jember", "tbc": 88.7, "hiv": 174.0, "kusta": 5.61, "malaria": 0.01, "dbd": 25.7}, 
+            {"kota": "Banyuwangi", "tbc": 70.6, "hiv": 114.0, "kusta": 1.54, "malaria": 0.01, "dbd": 7.9}, 
+            {"kota": "Sidoarjo", "tbc": 106.7, "hiv": 248.0, "kusta": 1.66, "malaria": 0.01, "dbd": 19.1}, 
+            {"kota": "Kota Kediri", "tbc": 117.7, "hiv": 35.0, "kusta": 0, "malaria": 0.04, "dbd": 52.3}, 
+            {"kota": "Kota Surabaya", "tbc": 68.4, "hiv": 281.0, "kusta": 1.33, "malaria": 0.04, "dbd": 7.6}, 
+            {"kota": "Kota Malang", "tbc": 83.9, "hiv": 115.0, "kusta": 1.6, "malaria": 0.14, "dbd": 86.6}
+        ];
+
+        let activeChart = null;
+
+        function filterDiseases() {
+            const input = document.getElementById('diseaseSearch').value.toLowerCase();
+            const cards = document.getElementsByClassName('health-card');
+            for (let i = 0; i < cards.length; i++) {
+                const name = cards[i].getAttribute('data-name');
+                cards[i].style.display = name.includes(input) ? "" : "none";
+            }
+        }
+
+        function initTables() {
+            ['tbc', 'hiv', 'kusta', 'malaria', 'dbd'].forEach(key => {
+                const tbody = document.getElementById('body-' + key);
+                if(tbody) rawData.forEach(d => { tbody.innerHTML += `<tr><td>${d.kota}</td><td>${d[key]}</td></tr>`; });
+            });
+        }
+
+        function toggleTable(id) { document.getElementById(id).classList.toggle('open'); }
+
+        function openChart(type) {
+            const modal = document.getElementById('chartModal');
+            const titles = {tbc:'Tuberkulosis', hiv:'HIV/AIDS', kusta:'Kusta', malaria:'Malaria', dbd:'DBD'};
+            document.getElementById('modalTitle').innerText = 'Grafik ' + titles[type];
+            modal.style.display = 'flex';
+            const sorted = [...rawData].sort((a,b) => b[type] - a[type]).slice(0, 10);
+            if (activeChart) activeChart.destroy();
+            activeChart = new Chart(document.getElementById('mainChart').getContext('2d'), {
+                type: 'bar',
+                data: { labels: sorted.map(d => d.kota), datasets: [{ label: 'Nilai', data: sorted.map(d => d[type]), backgroundColor: '#008489', borderRadius: 5 }] },
+                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+        }
+
+        function closeModal() { document.getElementById('chartModal').style.display = 'none'; }
+        initTables();
+    </script>
+</body>
+</html>
